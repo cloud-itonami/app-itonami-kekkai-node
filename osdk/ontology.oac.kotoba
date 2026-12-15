@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-kekkai-node
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kekkainodeoverlay.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-kekkai-node")
+  (:iri-base "https://itonami.cloud/ns/kekkai-node-overlay#")
+
+  (class :kekkai-node-overlay/KekkaiNode
+    (:extends [:kotoba/Resource])
+    (:implements [:kekkai-node-overlay/DomainGovernedArtifact])
+    (:primary-key :kekkai-node-overlay/entityId)
+    (:required [:kekkai-node-overlay/entityId :kekkai-node-overlay/publicKey :kekkai-node-overlay/hostname :kekkai-node-overlay/lastHeartbeat :kekkai-node-overlay/isOnline :kekkai-node-overlay/platform])
+    (:invariant "Every KekkaiNode must carry exactly one Ed25519 public key; no two nodes may share the same public key.")
+    (:meaning "Cryptographic identity anchor for a resident node agent"))
+
+  (class :kekkai-node-overlay/PeerSession
+    (:extends [:kotoba/Resource])
+    (:implements [:kekkai-node-overlay/DomainGovernedArtifact])
+    (:primary-key :kekkai-node-overlay/entityId)
+    (:required [:kekkai-node-overlay/entityId :kekkai-node-overlay/localPublicKey :kekkai-node-overlay/remotePublicKey :kekkai-node-overlay/establishedAt :kekkai-node-overlay/bytesSent :kekkai-node-overlay/bytesReceived])
+    (:invariant "A PeerSession is valid only when both localPublicKey and remotePublicKey are non-empty and the session has not been revoked.")
+    (:meaning "Mutually-authenticated encrypted channel between peers"))
+
+  (class :kekkai-node-overlay/NetmapEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:kekkai-node-overlay/DomainGovernedArtifact])
+    (:primary-key :kekkai-node-overlay/entityId)
+    (:required [:kekkai-node-overlay/entityId :kekkai-node-overlay/nodePublicKey :kekkai-node-overlay/addresses :kekkai-node-overlay/signedAt :kekkai-node-overlay/isExpired :kekkai-node-overlay/version])
+    (:invariant "A NetmapEntry is considered fresh only if signedAt is within the validity window and isExpired is false.")
+    (:meaning "Control-plane-published routing table with cryptographic signature"))
+
+  (class :kekkai-node-overlay/RelayEndpoint
+    (:extends [:kotoba/Resource])
+    (:implements [:kekkai-node-overlay/DomainGovernedArtifact])
+    (:primary-key :kekkai-node-overlay/entityId)
+    (:required [:kekkai-node-overlay/entityId :kekkai-node-overlay/relayUrl :kekkai-node-overlay/relayPort :kekkai-node-overlay/relayPublicKey :kekkai-node-overlay/lastPingLatencyMs :kekkai-node-overlay/isActive])
+    (:invariant "An OsTunnelAdapter must be bound to exactly one PacketPolicy; packets not matching allowedCidrs and not in deniedCidrs are dropped.")
+    (:meaning "OS-level gate that admits or denies packets before they enter the overlay"))
+
+  (class :kekkai-node-overlay/PacketPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:kekkai-node-overlay/DomainGovernedArtifact])
+    (:primary-key :kekkai-node-overlay/entityId)
+    (:required [:kekkai-node-overlay/entityId :kekkai-node-overlay/policyName :kekkai-node-overlay/allowedCidrs :kekkai-node-overlay/deniedCidrs :kekkai-node-overlay/isEnabled])
+    (:invariant "A PeerSession may use at most one active RelayEndpoint at a time; switching requires deactivating the prior relay.")
+    (:meaning "DERP-equivalent relay used when direct NAT traversal fails"))
+
+  (class :kekkai-node-overlay/OsTunnelAdapter
+    (:extends [:kotoba/Resource])
+    (:implements [:kekkai-node-overlay/DomainGovernedArtifact])
+    (:primary-key :kekkai-node-overlay/entityId)
+    (:required [:kekkai-node-overlay/entityId :kekkai-node-overlay/adapterType :kekkai-node-overlay/platform :kekkai-node-overlay/tunnelInterfaceName :kekkai-node-overlay/packetsAdmitted :kekkai-node-overlay/lastActiveAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A platform-specific packet adapter boundary (Network Extension, VpnService, /dev/net/tun, or Windows device) that admits packets into the kekkai overlay."))
+
+  (relation :kekkai-node-overlay/participatesInSession
+    (:from :kekkai-node-overlay/KekkaiNode)
+    (:to :kekkai-node-overlay/PeerSession)
+    (:foreign-key :kekkai-node-overlay/entityId))
+
+  (relation :kekkai-node-overlay/advertisesInNetmap
+    (:from :kekkai-node-overlay/KekkaiNode)
+    (:to :kekkai-node-overlay/NetmapEntry)
+    (:foreign-key :kekkai-node-overlay/entityId))
+
+  (relation :kekkai-node-overlay/usesRelayFallback
+    (:from :kekkai-node-overlay/PeerSession)
+    (:to :kekkai-node-overlay/RelayEndpoint)
+    (:foreign-key :kekkai-node-overlay/entityId))
+
+  (relation :kekkai-node-overlay/enforcesPolicy
+    (:from :kekkai-node-overlay/OsTunnelAdapter)
+    (:to :kekkai-node-overlay/PacketPolicy)
+    (:foreign-key :kekkai-node-overlay/entityId))
+
+  (relation :kekkai-node-overlay/routesThroughAdapter
+    (:from :kekkai-node-overlay/KekkaiNode)
+    (:to :kekkai-node-overlay/OsTunnelAdapter)
+    (:foreign-key :kekkai-node-overlay/entityId))
+
+  (action :kekkai-node-overlay/initiate-noise-ik-handshake
+    (:target :kekkai-node-overlay/PeerSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Begin a mutually-authenticated Noise IK session between two kekkai nodes."))
+
+  (action :kekkai-node-overlay/refresh-signed-netmap
+    (:target :kekkai-node-overlay/NetmapEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Pull the latest signed netmap from the kekkai control plane and update local entries."))
+
+  (action :kekkai-node-overlay/activate-relay-fallback
+    (:target :kekkai-node-overlay/RelayEndpoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Switch a peer session to use a DERP-equivalent relay when NAT hole punching fails."))
+
+  (action :kekkai-node-overlay/enforce-packet-policy
+    (:target :kekkai-node-overlay/PacketPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply or update a signed packet admission policy on the OS tunnel adapter."))
+
+  (action :kekkai-node-overlay/register-os-tunnel-adapter
+    (:target :kekkai-node-overlay/OsTunnelAdapter)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a platform-specific packet adapter (Network Extension, VpnService, tun, or Windows device) with the node agent."))
+
+  (action :kekkai-node-overlay/emit-heartbeat
+    (:target :kekkai-node-overlay/KekkaiNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Send a signed heartbeat to the control plane to confirm node liveness."))
+
+)
