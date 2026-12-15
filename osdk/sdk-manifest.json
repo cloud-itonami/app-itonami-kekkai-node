@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kekkai-node-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKekkaiNode",
+  "ontologySha256": "d6cdac055beb1e2c5e5dbedf16385646389dc574741d77a9f57fe9122169adf4",
+  "ontologyMetadataSha256": "77bdd2f42ba58106cecf429129ba2b438ca843ce854369d0262e4fec9f6e6d47",
+  "sdkTreeSha256": "f0106647a2ac4418b193a1c3b4d124dbd5d5aed0a4b959085a1e110bd3fd0d0d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6a141b04547a17b2a6a8932ba1bb76306642d4ab6fca75e9e4f6510eaefa6375"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f2c27daeaa1be73b64fc6a7ef73735472df5fd7df9f12985234733cc8e5fa950"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "594daffdc7798575cff0a677bb8b93453b13c0261cedc6ec00c5dc52e7a80f14"
+    },
+    {
+      "path": "sdk/ontology/actions/activateRelayFallback.ts",
+      "sha256": "5debb0daab2bb63f04ca03c7058fb38ea7940d4a1def681e41837c025c4d68d9"
+    },
+    {
+      "path": "sdk/ontology/actions/emitHeartbeat.ts",
+      "sha256": "62e765c6a87d40194b37cbaa9f14583ed47caf9465b89b0e1b003a0ecdaaf5a1"
+    },
+    {
+      "path": "sdk/ontology/actions/enforcePacketPolicy.ts",
+      "sha256": "3d9fc872f7ec3632d7273ad8b20aa41024fecd1339d18ff35c40bb2bc6e2cb95"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateNoiseIkHandshake.ts",
+      "sha256": "a6e1ce885ae89420cc357b35b6effe3d40f5fc9ee4c92a586c8cef17005f5a41"
+    },
+    {
+      "path": "sdk/ontology/actions/refreshSignedNetmap.ts",
+      "sha256": "39385835fc840cceffbdcde5d774295ded762283737b7d705e813f099244bb95"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOsTunnelAdapter.ts",
+      "sha256": "2519f0c294f0fbe331ea4a9a31da214c452b8bffa14f04613c201540f9259b00"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6342c65fccff7302bb3a4c0a4c6b1d0c1a75956f8af3799ed39d416d485264d0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "01bace024621ffc31c25a8636b0452a2d5d839f489c6406736ce4bfc8fa9e080"
+    },
+    {
+      "path": "sdk/ontology/objects/KekkaiNode.ts",
+      "sha256": "8bccdf641ff8d3d1d70e195ad62f946766b1e228187f1c73f7863fe1963678c3"
+    },
+    {
+      "path": "sdk/ontology/objects/NetmapEntry.ts",
+      "sha256": "180751f6065f755433c34f9b151b14de8ae789b9bb966162f8e413c98e88c4f5"
+    },
+    {
+      "path": "sdk/ontology/objects/OsTunnelAdapter.ts",
+      "sha256": "9acd8ceb7391cf2ddd543a1edae1674e23e1bc276c7565a3c4c6a4d67b86fe4b"
+    },
+    {
+      "path": "sdk/ontology/objects/PacketPolicy.ts",
+      "sha256": "aab77ef63f90fb989d738ef1ea78561028403a5d824bdb989be1fd1050c2d4d0"
+    },
+    {
+      "path": "sdk/ontology/objects/PeerSession.ts",
+      "sha256": "17f120ec985038a0057c3df4075cbb89b750a747545446e7d219aab9aa2afbf3"
+    },
+    {
+      "path": "sdk/ontology/objects/RelayEndpoint.ts",
+      "sha256": "805abfb5d816afdfa1847f88903879c6ccce19f064362427ef6283ed1cc7a0e4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
