@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-kekkai-node" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-kekkai-node-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.kekkainodeoverlay" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.kekkaioverlaynode" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiKekkaiNode" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Kekkai Node Overlay" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the kekkai overlay node agent: Noise IK data-plane peers, NAT traversal, relay mesh, MagicDNS, and OS packet-adapter boundaries." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/kekkai-node-overlay-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Kekkai Overlay Node Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for the kekkai overlay data-plane node agent: Noise IK peer sessions, NAT traversal via relay fallback, netmap entries, packet admission policy, and OS tunnel adapters." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "kekkaiOverlayNodeToRepositoryAnchor",
+    "fromObject": "KekkaiNode",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "kekkaiOverlayNodeToCanonicalParent",
+    "fromObject": "KekkaiNode",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
+export const SDK_PACKAGE_NAME = "@itonami/kekkai-overlay-node-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -20,13 +42,25 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "KekkaiNode": "entityId",
   "PeerSession": "entityId",
   "NetmapEntry": "entityId",
-  "RelayEndpoint": "entityId",
   "PacketPolicy": "entityId",
-  "OsTunnelAdapter": "entityId"
+  "OsTunnelAdapter": "entityId",
+  "RelayEndpoint": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
+  "register-os-tunnel-adapter": {
+    "objectType": "OsTunnelAdapter",
+    "primaryKey": "entityId"
+  },
   "initiate-noise-ik-handshake": {
     "objectType": "PeerSession",
+    "primaryKey": "entityId"
+  },
+  "enforce-packet-policy": {
+    "objectType": "PacketPolicy",
+    "primaryKey": "entityId"
+  },
+  "emit-heartbeat": {
+    "objectType": "KekkaiNode",
     "primaryKey": "entityId"
   },
   "refresh-signed-netmap": {
@@ -35,18 +69,6 @@ export const ACTION_BINDINGS = {
   },
   "activate-relay-fallback": {
     "objectType": "RelayEndpoint",
-    "primaryKey": "entityId"
-  },
-  "enforce-packet-policy": {
-    "objectType": "PacketPolicy",
-    "primaryKey": "entityId"
-  },
-  "register-os-tunnel-adapter": {
-    "objectType": "OsTunnelAdapter",
-    "primaryKey": "entityId"
-  },
-  "emit-heartbeat": {
-    "objectType": "KekkaiNode",
     "primaryKey": "entityId"
   }
 } as const;

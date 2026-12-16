@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OsTunnelAdapter } from './OsTunnelAdapter.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +16,29 @@ import type {
 
 export namespace PacketPolicy {
   export type PropertyKeys =
-    | 'allowedCidrs'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deniedCidrs'
     | 'egressPermitted'
+    | 'enforcedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isEnabled'
-    | 'policyName'
+    | 'ingressPermitted'
+    | 'ontologyVerificationState'
+    | 'policyDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
-  export interface Links {
-    readonly enforcingAdapter: $SingleLinkAccessor<OsTunnelAdapter>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllowedCidrs'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allowedCidrs: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +48,15 @@ export namespace PacketPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'DeniedCidrs'
-     */
-    readonly deniedCidrs: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EnforcedAt'
+     */
+    readonly enforcedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +78,27 @@ export namespace PacketPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsEnabled'
+     *   display name: 'IngressPermitted'
      */
-    readonly isEnabled: $PropType['boolean'] | undefined;
+    readonly ingressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PolicyDigest'
+     */
+    readonly policyDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +141,7 @@ export interface PacketPolicy extends $ObjectTypeDefinition {
     strictProps: PacketPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PacketPolicy';
-    description: 'A signed policy governing which packets are admitted through the OS packet adapter (tunnel interface).';
+    description: 'A signed admission rule governing which packets are permitted through the OS packet adapter boundary.';
     displayName: 'Packet Policy';
     icon: {
       type: 'blueprint';
@@ -139,14 +150,12 @@ export interface PacketPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      enforcingAdapter: $ObjectMetadata.Link<OsTunnelAdapter, false>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -154,9 +163,9 @@ export interface PacketPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllowedCidrs'
+       *   display name: 'CanonicalTargetId'
        */
-      allowedCidrs: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,15 +175,15 @@ export interface PacketPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeniedCidrs'
-       */
-      deniedCidrs: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EnforcedAt'
+       */
+      enforcedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +205,27 @@ export interface PacketPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsEnabled'
+       *   display name: 'IngressPermitted'
        */
-      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ingressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'OntologyVerificationState'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PolicyDigest'
+       */
+      policyDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

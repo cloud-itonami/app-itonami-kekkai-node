@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PacketPolicy } from './PacketPolicy.js';
 import type { KekkaiNode } from './KekkaiNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,31 +17,38 @@ import type {
 
 export namespace OsTunnelAdapter {
   export type PropertyKeys =
-    | 'adapterType'
+    | 'adapterState'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastActiveAt'
-    | 'packetsAdmitted'
+    | 'ontologyVerificationState'
     | 'platform'
-    | 'tunnelInterfaceName'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'tunnelMtu'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly policies: PacketPolicy.ObjectSet;
-    readonly routedNode: $SingleLinkAccessor<KekkaiNode>;
+    readonly node: $SingleLinkAccessor<KekkaiNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AdapterType'
+     *   display name: 'AdapterState'
      */
-    readonly adapterType: $PropType['string'] | undefined;
+    readonly adapterState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +82,9 @@ export namespace OsTunnelAdapter {
     /**
      *   property status: active
      *
-     *   display name: 'LastActiveAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastActiveAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'PacketsAdmitted'
-     */
-    readonly packetsAdmitted: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +94,21 @@ export namespace OsTunnelAdapter {
     /**
      *   property status: active
      *
-     *   display name: 'TunnelInterfaceName'
+     *   display name: 'RegisteredAt'
      */
-    readonly tunnelInterfaceName: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TunnelMtu'
+     */
+    readonly tunnelMtu: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +151,7 @@ export interface OsTunnelAdapter extends $ObjectTypeDefinition {
     strictProps: OsTunnelAdapter.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OsTunnelAdapter';
-    description: 'A platform-specific packet adapter boundary (Network Extension, VpnService, /dev/net/tun, or Windows device) that admits packets into the kekkai overlay.';
+    description: 'A platform-specific packet adapter (Network Extension, VpnService, /dev/net/tun, or Windows device) bridging the kekkai data plane to the OS network stack.';
     displayName: 'OS Tunnel Adapter';
     icon: {
       type: 'blueprint';
@@ -148,14 +160,13 @@ export interface OsTunnelAdapter extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      policies: $ObjectMetadata.Link<PacketPolicy, true>;
-      routedNode: $ObjectMetadata.Link<KekkaiNode, false>;
+      node: $ObjectMetadata.Link<KekkaiNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +175,15 @@ export interface OsTunnelAdapter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AdapterType'
+       *   display name: 'AdapterState'
        */
-      adapterType: $PropertyDef<'string', 'nullable', 'single'>;
+      adapterState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +217,9 @@ export interface OsTunnelAdapter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastActiveAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'PacketsAdmitted'
-       */
-      packetsAdmitted: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +229,21 @@ export interface OsTunnelAdapter extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TunnelInterfaceName'
+       *   display name: 'RegisteredAt'
        */
-      tunnelInterfaceName: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TunnelMtu'
+       */
+      tunnelMtu: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

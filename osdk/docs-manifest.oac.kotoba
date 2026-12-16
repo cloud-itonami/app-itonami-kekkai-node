@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kekkai-node
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kekkaioverlaynode.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kekkai-node")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 40817)
+    (:md/sha256 "b0a547409e2b44b9335b6aa38a020c6a0a8b9f97e2740e8f9dfb6b4be68e063c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "docs/os-tunnel.md")
+    (:md/role :doc)
+    (:md/bytes 11654)
+    (:md/sha256 "c16edf491a081957a403bdfe16f7525d929b6f324c2077a01e94f9033e50bbd6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "hermes/profiles/kekkai-murakumo/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 3567)
+    (:md/sha256 "c3e2d33608bb52f999047f7317f072d58c8ccaf5914a451c7062b009a6076dce"))
+
+)

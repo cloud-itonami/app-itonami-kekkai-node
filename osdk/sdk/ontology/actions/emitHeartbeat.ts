@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitHeartbeat {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,16 +65,28 @@ export namespace emitHeartbeat {
       nullable: false;
       type: 'timestamp';
     };
-    platform: {
-      displayName: 'Platform';
+    nodePublicKey: {
+      displayName: 'NodePublicKey';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    publicKey: {
-      displayName: 'PublicKey';
+    relayLatencyMs: {
+      displayName: 'RelayLatencyMs';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +104,11 @@ export namespace emitHeartbeat {
   };
 
   /**
-   * Send a signed heartbeat to the control plane to confirm node liveness.
+   * Sends a signed heartbeat to the control plane, updating the node's liveness in the netmap.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -105,9 +125,13 @@ export namespace emitHeartbeat {
 
     readonly lastHeartbeat: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly platform?: ActionParam.PrimitiveType<'string'> | null;
+    readonly nodePublicKey: ActionParam.PrimitiveType<'string'>;
 
-    readonly publicKey: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly relayLatencyMs?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace emitHeartbeat {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Send a signed heartbeat to the control plane to confirm node liveness.
+     * Sends a signed heartbeat to the control plane, updating the node's liveness in the netmap.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitHeartbeat.Params,
@@ -132,12 +156,13 @@ export namespace emitHeartbeat {
 }
 
 /**
- * Send a signed heartbeat to the control plane to confirm node liveness.
+ * Sends a signed heartbeat to the control plane, updating the node's liveness in the netmap.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -146,15 +171,17 @@ export namespace emitHeartbeat {
  * @param {ActionParam.PrimitiveType<"string">} hostname
  * @param {ActionParam.PrimitiveType<"boolean">} [isOnline]
  * @param {ActionParam.PrimitiveType<"timestamp">} lastHeartbeat
- * @param {ActionParam.PrimitiveType<"string">} [platform]
- * @param {ActionParam.PrimitiveType<"string">} publicKey
+ * @param {ActionParam.PrimitiveType<"string">} nodePublicKey
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [relayLatencyMs]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitHeartbeat extends ActionDefinition<emitHeartbeat.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitHeartbeat';
-    description: 'Send a signed heartbeat to the control plane to confirm node liveness.';
+    description: "Sends a signed heartbeat to the control plane, updating the node's liveness in the netmap.";
     displayName: 'Emit Heartbeat';
     modifiedEntities: {
       KekkaiNode: {

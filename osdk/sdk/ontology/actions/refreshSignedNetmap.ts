@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace refreshSignedNetmap {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    addresses: {
-      displayName: 'Addresses';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,6 +28,12 @@ export namespace refreshSignedNetmap {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    endpointCount: {
+      displayName: 'EndpointCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,10 +59,22 @@ export namespace refreshSignedNetmap {
       nullable: true;
       type: 'boolean';
     };
-    nodePublicKey: {
-      displayName: 'NodePublicKey';
+    nodeId: {
+      displayName: 'NodeId';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     signedAt: {
@@ -77,23 +95,19 @@ export namespace refreshSignedNetmap {
       nullable: false;
       type: 'string';
     };
-    version: {
-      displayName: 'Version';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Pull the latest signed netmap from the kekkai control plane and update local entries.
+   * Requests and applies a fresh signed netmap from the control plane, updating all known node entries.
    */
   export interface Params {
-    readonly addresses: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly endpointCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -103,21 +117,23 @@ export namespace refreshSignedNetmap {
 
     readonly isExpired?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly nodePublicKey: ActionParam.PrimitiveType<'string'>;
+    readonly nodeId: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly signedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly version?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Pull the latest signed netmap from the kekkai control plane and update local entries.
+     * Requests and applies a fresh signed netmap from the control plane, updating all known node entries.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: refreshSignedNetmap.Params,
@@ -132,29 +148,31 @@ export namespace refreshSignedNetmap {
 }
 
 /**
- * Pull the latest signed netmap from the kekkai control plane and update local entries.
+ * Requests and applies a fresh signed netmap from the control plane, updating all known node entries.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} addresses
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"integer">} endpointCount
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isExpired]
- * @param {ActionParam.PrimitiveType<"string">} nodePublicKey
+ * @param {ActionParam.PrimitiveType<"string">} nodeId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} signedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [version]
  */
 export interface refreshSignedNetmap extends ActionDefinition<refreshSignedNetmap.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'refreshSignedNetmap';
-    description: 'Pull the latest signed netmap from the kekkai control plane and update local entries.';
+    description: 'Requests and applies a fresh signed netmap from the control plane, updating all known node entries.';
     displayName: 'Refresh Signed Netmap';
     modifiedEntities: {
       NetmapEntry: {

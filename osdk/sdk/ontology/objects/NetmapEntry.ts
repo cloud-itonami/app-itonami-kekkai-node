@@ -17,30 +17,33 @@ import type {
 
 export namespace NetmapEntry {
   export type PropertyKeys =
-    | 'addresses'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'endpointCount'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isExpired'
-    | 'nodePublicKey'
+    | 'nodeId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'signedAt'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly advertisedNode: $SingleLinkAccessor<KekkaiNode>;
+    readonly describedNode: KekkaiNode.ObjectSet;
+    readonly node: $SingleLinkAccessor<KekkaiNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Addresses'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly addresses: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +56,12 @@ export namespace NetmapEntry {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EndpointCount'
+     */
+    readonly endpointCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +89,21 @@ export namespace NetmapEntry {
     /**
      *   property status: active
      *
-     *   display name: 'NodePublicKey'
+     *   display name: 'NodeId'
      */
-    readonly nodePublicKey: $PropType['string'] | undefined;
+    readonly nodeId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +122,6 @@ export namespace NetmapEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +152,7 @@ export interface NetmapEntry extends $ObjectTypeDefinition {
     strictProps: NetmapEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'NetmapEntry';
-    description: 'A signed netmap record published by the kekkai control plane, describing reachable nodes and their addresses.';
+    description: 'A signed entry in the control-plane-published netmap describing a reachable node and its endpoints.';
     displayName: 'Netmap Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +161,14 @@ export interface NetmapEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      advertisedNode: $ObjectMetadata.Link<KekkaiNode, false>;
+      describedNode: $ObjectMetadata.Link<KekkaiNode, true>;
+      node: $ObjectMetadata.Link<KekkaiNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +177,9 @@ export interface NetmapEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Addresses'
+       *   display name: 'CanonicalTargetId'
        */
-      addresses: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,6 +192,12 @@ export interface NetmapEntry extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EndpointCount'
+       */
+      endpointCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +225,21 @@ export interface NetmapEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'NodePublicKey'
+       *   display name: 'NodeId'
        */
-      nodePublicKey: $PropertyDef<'string', 'nullable', 'single'>;
+      nodeId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +258,6 @@ export interface NetmapEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.NetmapEntry';
     status: 'ACTIVE';
