@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PeerSession } from './PeerSession.js';
+import type { KekkaiNode } from './KekkaiNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,32 @@ import type {
 
 export namespace RelayEndpoint {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastPingLatencyMs'
+    | 'isPreferred'
+    | 'ontologyVerificationState'
+    | 'relayAddress'
+    | 'relayLatencyMs'
     | 'relayPort'
-    | 'relayPublicKey'
-    | 'relayUrl'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly session: $SingleLinkAccessor<PeerSession>;
+    readonly node: $SingleLinkAccessor<KekkaiNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +76,27 @@ export namespace RelayEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsPreferred'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isPreferred: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastPingLatencyMs'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastPingLatencyMs: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelayAddress'
+     */
+    readonly relayAddress: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelayLatencyMs'
+     */
+    readonly relayLatencyMs: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +106,9 @@ export namespace RelayEndpoint {
     /**
      *   property status: active
      *
-     *   display name: 'RelayPublicKey'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly relayPublicKey: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RelayUrl'
-     */
-    readonly relayUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface RelayEndpoint extends $ObjectTypeDefinition {
     strictProps: RelayEndpoint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RelayEndpoint';
-    description: 'A DERP-equivalent relay server used as NAT traversal fallback when hole punching fails.';
+    description: 'A relay server endpoint used as NAT traversal fallback when direct hole-punching fails.';
     displayName: 'Relay Endpoint';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface RelayEndpoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      session: $ObjectMetadata.Link<PeerSession, false>;
+      node: $ObjectMetadata.Link<KekkaiNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +211,27 @@ export interface RelayEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsPreferred'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPreferred: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastPingLatencyMs'
+       *   display name: 'OntologyVerificationState'
        */
-      lastPingLatencyMs: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelayAddress'
+       */
+      relayAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelayLatencyMs'
+       */
+      relayLatencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +241,9 @@ export interface RelayEndpoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RelayPublicKey'
+       *   display name: 'RepositoryAnchorId'
        */
-      relayPublicKey: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RelayUrl'
-       */
-      relayUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

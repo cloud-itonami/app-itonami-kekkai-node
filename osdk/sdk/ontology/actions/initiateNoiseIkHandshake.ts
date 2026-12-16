@@ -20,8 +20,14 @@ export namespace initiateNoiseIkHandshake {
     bytesSent: {
       displayName: 'BytesSent';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,14 +65,26 @@ export namespace initiateNoiseIkHandshake {
       nullable: false;
       type: 'string';
     };
-    localPublicKey: {
-      displayName: 'LocalPublicKey';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
-    remotePublicKey: {
-      displayName: 'RemotePublicKey';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionKey: {
+      displayName: 'SessionKey';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +104,14 @@ export namespace initiateNoiseIkHandshake {
   };
 
   /**
-   * Begin a mutually-authenticated Noise IK session between two kekkai nodes.
+   * Begins a mutually-authenticated Noise IK handshake with a remote peer node.
    */
   export interface Params {
     readonly bytesReceived?: ActionParam.PrimitiveType<'integer'> | null;
 
-    readonly bytesSent?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly bytesSent: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +125,13 @@ export namespace initiateNoiseIkHandshake {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly localPublicKey: ActionParam.PrimitiveType<'string'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly remotePublicKey: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionKey: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace initiateNoiseIkHandshake {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Begin a mutually-authenticated Noise IK session between two kekkai nodes.
+     * Begins a mutually-authenticated Noise IK handshake with a remote peer node.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateNoiseIkHandshake.Params,
@@ -132,29 +156,32 @@ export namespace initiateNoiseIkHandshake {
 }
 
 /**
- * Begin a mutually-authenticated Noise IK session between two kekkai nodes.
+ * Begins a mutually-authenticated Noise IK handshake with a remote peer node.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"integer">} [bytesReceived]
- * @param {ActionParam.PrimitiveType<"integer">} [bytesSent]
+ * @param {ActionParam.PrimitiveType<"integer">} bytesSent
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"timestamp">} establishedAt
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} localPublicKey
- * @param {ActionParam.PrimitiveType<"string">} remotePublicKey
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sessionKey
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateNoiseIkHandshake extends ActionDefinition<initiateNoiseIkHandshake.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateNoiseIkHandshake';
-    description: 'Begin a mutually-authenticated Noise IK session between two kekkai nodes.';
+    description: 'Begins a mutually-authenticated Noise IK handshake with a remote peer node.';
     displayName: 'Initiate Noise IK Handshake';
     modifiedEntities: {
       PeerSession: {

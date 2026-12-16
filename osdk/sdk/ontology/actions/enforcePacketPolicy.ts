@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace enforcePacketPolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allowedCidrs: {
-      displayName: 'AllowedCidrs';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,17 +23,17 @@ export namespace enforcePacketPolicy {
       nullable: false;
       type: 'timestamp';
     };
-    deniedCidrs: {
-      displayName: 'DeniedCidrs';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    enforcedAt: {
+      displayName: 'EnforcedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,16 +53,28 @@ export namespace enforcePacketPolicy {
       nullable: false;
       type: 'string';
     };
-    isEnabled: {
-      displayName: 'IsEnabled';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    policyName: {
-      displayName: 'PolicyName';
+    ingressPermitted: {
+      displayName: 'IngressPermitted';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    policyDigest: {
+      displayName: 'PolicyDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,16 +92,16 @@ export namespace enforcePacketPolicy {
   };
 
   /**
-   * Apply or update a signed packet admission policy on the OS tunnel adapter.
+   * Applies a signed packet admission policy to the OS packet adapter boundary, validating or blocking packets.
    */
   export interface Params {
-    readonly allowedCidrs: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly deniedCidrs: ActionParam.PrimitiveType<'string'>;
-
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly enforcedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -97,9 +109,13 @@ export namespace enforcePacketPolicy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isEnabled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ingressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly policyName: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly policyDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace enforcePacketPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Apply or update a signed packet admission policy on the OS tunnel adapter.
+     * Applies a signed packet admission policy to the OS packet adapter boundary, validating or blocking packets.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: enforcePacketPolicy.Params,
@@ -124,28 +140,30 @@ export namespace enforcePacketPolicy {
 }
 
 /**
- * Apply or update a signed packet admission policy on the OS tunnel adapter.
+ * Applies a signed packet admission policy to the OS packet adapter boundary, validating or blocking packets.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} allowedCidrs
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} deniedCidrs
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"timestamp">} enforcedAt
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isEnabled]
- * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"boolean">} ingressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyDigest
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface enforcePacketPolicy extends ActionDefinition<enforcePacketPolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'enforcePacketPolicy';
-    description: 'Apply or update a signed packet admission policy on the OS tunnel adapter.';
+    description: 'Applies a signed packet admission policy to the OS packet adapter boundary, validating or blocking packets.';
     displayName: 'Enforce Packet Policy';
     modifiedEntities: {
       PacketPolicy: {

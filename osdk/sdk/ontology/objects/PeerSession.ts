@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KekkaiNode } from './KekkaiNode.js';
-import type { RelayEndpoint } from './RelayEndpoint.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,20 +19,22 @@ export namespace PeerSession {
   export type PropertyKeys =
     | 'bytesReceived'
     | 'bytesSent'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'establishedAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'localPublicKey'
-    | 'remotePublicKey'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sessionKey'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly participantNodes: $SingleLinkAccessor<KekkaiNode>;
-    readonly relayEndpoints: RelayEndpoint.ObjectSet;
+    readonly node: $SingleLinkAccessor<KekkaiNode>;
   }
 
   export interface Props {
@@ -49,6 +50,12 @@ export namespace PeerSession {
      *   display name: 'BytesSent'
      */
     readonly bytesSent: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +95,27 @@ export namespace PeerSession {
     /**
      *   property status: active
      *
-     *   display name: 'LocalPublicKey'
+     *   display name: 'IsActive'
      */
-    readonly localPublicKey: $PropType['string'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RemotePublicKey'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly remotePublicKey: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionKey'
+     */
+    readonly sessionKey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +158,7 @@ export interface PeerSession extends $ObjectTypeDefinition {
     strictProps: PeerSession.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PeerSession';
-    description: 'A mutually-authenticated Noise IK session between two kekkai nodes.';
+    description: 'An established Noise IK session between two kekkai nodes, carrying encrypted data-plane traffic.';
     displayName: 'Peer Session';
     icon: {
       type: 'blueprint';
@@ -148,14 +167,13 @@ export interface PeerSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      participantNodes: $ObjectMetadata.Link<KekkaiNode, false>;
-      relayEndpoints: $ObjectMetadata.Link<RelayEndpoint, true>;
+      node: $ObjectMetadata.Link<KekkaiNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -173,6 +191,12 @@ export interface PeerSession extends $ObjectTypeDefinition {
        *   display name: 'BytesSent'
        */
       bytesSent: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +236,27 @@ export interface PeerSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocalPublicKey'
+       *   display name: 'IsActive'
        */
-      localPublicKey: $PropertyDef<'string', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RemotePublicKey'
+       *   display name: 'OntologyVerificationState'
        */
-      remotePublicKey: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionKey'
+       */
+      sessionKey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

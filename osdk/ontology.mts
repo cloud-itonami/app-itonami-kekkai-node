@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kekkai-node under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,24 @@ export const objKekkaiNode = defineObject({
   apiName: "KekkaiNode",
   displayName: "Kekkai Node",
   pluralDisplayName: "Kekkai Nodes",
-  description: "A resident node agent process in the kekkai overlay, identified by its cryptographic public key.",
+  description: "A resident node agent instance in the kekkai overlay mesh, identified by its cryptographic public key.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    publicKey: str(),
+    nodePublicKey: str(),
     hostname: str(),
     lastHeartbeat: ts(),
     isOnline: bool(),
-    platform: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    relayLatencyMs: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +155,24 @@ export const objPeerSession = defineObject({
   apiName: "PeerSession",
   displayName: "Peer Session",
   pluralDisplayName: "Peer Sessions",
-  description: "A mutually-authenticated Noise IK session between two kekkai nodes.",
+  description: "An established Noise IK session between two kekkai nodes, carrying encrypted data-plane traffic.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    localPublicKey: str(),
-    remotePublicKey: str(),
+    sessionKey: str(),
     establishedAt: ts(),
     bytesSent: int(),
     bytesReceived: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,45 +182,23 @@ export const objNetmapEntry = defineObject({
   apiName: "NetmapEntry",
   displayName: "Netmap Entry",
   pluralDisplayName: "Netmap Entrys",
-  description: "A signed netmap record published by the kekkai control plane, describing reachable nodes and their addresses.",
+  description: "A signed entry in the control-plane-published netmap describing a reachable node and its endpoints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    nodePublicKey: str(),
-    addresses: str(),
+    nodeId: str(),
     signedAt: ts(),
+    endpointCount: int(),
     isExpired: bool(),
-    version: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRelayEndpoint = defineObject({
-  apiName: "RelayEndpoint",
-  displayName: "Relay Endpoint",
-  pluralDisplayName: "Relay Endpoints",
-  description: "A DERP-equivalent relay server used as NAT traversal fallback when hole punching fails.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    relayUrl: str(),
-    relayPort: int(),
-    relayPublicKey: str(),
-    lastPingLatencyMs: dbl(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,20 +208,22 @@ export const objPacketPolicy = defineObject({
   apiName: "PacketPolicy",
   displayName: "Packet Policy",
   pluralDisplayName: "Packet Policys",
-  description: "A signed policy governing which packets are admitted through the OS packet adapter (tunnel interface).",
+  description: "A signed admission rule governing which packets are permitted through the OS packet adapter boundary.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    policyName: str(),
-    allowedCidrs: str(),
-    deniedCidrs: str(),
-    isEnabled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    policyDigest: str(),
+    ingressPermitted: bool(),
+    enforcedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -203,51 +233,79 @@ export const objOsTunnelAdapter = defineObject({
   apiName: "OsTunnelAdapter",
   displayName: "OS Tunnel Adapter",
   pluralDisplayName: "OS Tunnel Adapters",
-  description: "A platform-specific packet adapter boundary (Network Extension, VpnService, /dev/net/tun, or Windows device) that admits packets into the kekkai overlay.",
+  description: "A platform-specific packet adapter (Network Extension, VpnService, /dev/net/tun, or Windows device) bridging the kekkai data plane to the OS network stack.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    adapterType: str(),
     platform: str(),
-    tunnelInterfaceName: str(),
-    packetsAdmitted: int(),
-    lastActiveAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    adapterState: str(),
+    registeredAt: ts(),
+    tunnelMtu: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkParticipatesInSession = defineLink({
-  apiName: "participatesInSession",
+export const objRelayEndpoint = defineObject({
+  apiName: "RelayEndpoint",
+  displayName: "Relay Endpoint",
+  pluralDisplayName: "Relay Endpoints",
+  description: "A relay server endpoint used as NAT traversal fallback when direct hole-punching fails.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    relayAddress: str(),
+    relayPort: int(),
+    relayLatencyMs: int(),
+    isPreferred: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkNodeHasPeerSession = defineLink({
+  apiName: "nodeHasPeerSession",
   one: {
     object: objKekkaiNode,
     metadata: {
-      apiName: "sessions",
-      displayName: "sessions",
-      pluralDisplayName: "sessions",
+      apiName: "peerSessions",
+      displayName: "peerSessions",
+      pluralDisplayName: "peerSessions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objPeerSession,
     metadata: {
-      apiName: "participantNodes",
-      displayName: "participantNodes",
-      pluralDisplayName: "participantNodes",
+      apiName: "node",
+      displayName: "node",
+      pluralDisplayName: "node",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAdvertisesInNetmap = defineLink({
-  apiName: "advertisesInNetmap",
+export const linkNodeHasNetmapEntry = defineLink({
+  apiName: "nodeHasNetmapEntry",
   one: {
     object: objKekkaiNode,
     metadata: {
@@ -260,63 +318,40 @@ export const linkAdvertisesInNetmap = defineLink({
   toMany: {
     object: objNetmapEntry,
     metadata: {
-      apiName: "advertisedNode",
-      displayName: "advertisedNode",
-      pluralDisplayName: "advertisedNode",
+      apiName: "node",
+      displayName: "node",
+      pluralDisplayName: "node",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkUsesRelayFallback = defineLink({
-  apiName: "usesRelayFallback",
+export const linkNetmapEntryDescribesNode = defineLink({
+  apiName: "netmapEntryDescribesNode",
   one: {
-    object: objPeerSession,
+    object: objNetmapEntry,
     metadata: {
-      apiName: "relayEndpoints",
-      displayName: "relayEndpoints",
-      pluralDisplayName: "relayEndpoints",
+      apiName: "describedNode",
+      displayName: "describedNode",
+      pluralDisplayName: "describedNode",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRelayEndpoint,
+    object: objKekkaiNode,
     metadata: {
-      apiName: "session",
-      displayName: "session",
-      pluralDisplayName: "session",
+      apiName: "netmapEntries",
+      displayName: "netmapEntries",
+      pluralDisplayName: "netmapEntries",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkEnforcesPolicy = defineLink({
-  apiName: "enforcesPolicy",
-  one: {
-    object: objOsTunnelAdapter,
-    metadata: {
-      apiName: "policies",
-      displayName: "policies",
-      pluralDisplayName: "policies",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objPacketPolicy,
-    metadata: {
-      apiName: "enforcingAdapter",
-      displayName: "enforcingAdapter",
-      pluralDisplayName: "enforcingAdapter",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkRoutesThroughAdapter = defineLink({
-  apiName: "routesThroughAdapter",
+export const linkNodeUsesOsTunnelAdapter = defineLink({
+  apiName: "nodeUsesOsTunnelAdapter",
   one: {
     object: objKekkaiNode,
     metadata: {
@@ -329,64 +364,114 @@ export const linkRoutesThroughAdapter = defineLink({
   toMany: {
     object: objOsTunnelAdapter,
     metadata: {
-      apiName: "routedNode",
-      displayName: "routedNode",
-      pluralDisplayName: "routedNode",
+      apiName: "node",
+      displayName: "node",
+      pluralDisplayName: "node",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkNodeUsesRelayEndpoint = defineLink({
+  apiName: "nodeUsesRelayEndpoint",
+  one: {
+    object: objKekkaiNode,
+    metadata: {
+      apiName: "relayEndpoints",
+      displayName: "relayEndpoints",
+      pluralDisplayName: "relayEndpoints",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRelayEndpoint,
+    metadata: {
+      apiName: "node",
+      displayName: "node",
+      pluralDisplayName: "node",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kekkaiOverlayNodeToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kekkaiOverlayNodeGovernedRecords",
+      displayName: "kekkaiOverlayNodeGovernedRecords",
+      pluralDisplayName: "kekkaiOverlayNodeGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKekkaiNode,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kekkaiOverlayNodeToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kekkaiOverlayNodeDomainItems",
+      displayName: "kekkaiOverlayNodeDomainItems",
+      pluralDisplayName: "kekkaiOverlayNodeDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKekkaiNode,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionRegisterOsTunnelAdapter = defineCreateObjectAction({
+  objectType: objOsTunnelAdapter,
+  apiName: "register-os-tunnel-adapter",
+  displayName: "Register OS Tunnel Adapter",
+  description: "Registers a platform-specific packet adapter with the node agent, binding it to the kekkai data plane.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    platform: reqStr(),
+    adapterState: reqStr(),
+    registeredAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
 export const actionInitiateNoiseIkHandshake = defineCreateObjectAction({
   objectType: objPeerSession,
   apiName: "initiate-noise-ik-handshake",
   displayName: "Initiate Noise IK Handshake",
-  description: "Begin a mutually-authenticated Noise IK session between two kekkai nodes.",
+  description: "Begins a mutually-authenticated Noise IK handshake with a remote peer node.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    localPublicKey: reqStr(),
-    remotePublicKey: reqStr(),
+    sessionKey: reqStr(),
     establishedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRefreshSignedNetmap = defineCreateObjectAction({
-  objectType: objNetmapEntry,
-  apiName: "refresh-signed-netmap",
-  displayName: "Refresh Signed Netmap",
-  description: "Pull the latest signed netmap from the kekkai control plane and update local entries.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    nodePublicKey: reqStr(),
-    addresses: reqStr(),
-    signedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateRelayFallback = defineCreateObjectAction({
-  objectType: objRelayEndpoint,
-  apiName: "activate-relay-fallback",
-  displayName: "Activate Relay Fallback",
-  description: "Switch a peer session to use a DERP-equivalent relay when NAT hole punching fails.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    relayUrl: reqStr(),
-    relayPort: reqInt(),
-    relayPublicKey: reqStr(),
+    bytesSent: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,32 +484,13 @@ export const actionEnforcePacketPolicy = defineCreateObjectAction({
   objectType: objPacketPolicy,
   apiName: "enforce-packet-policy",
   displayName: "Enforce Packet Policy",
-  description: "Apply or update a signed packet admission policy on the OS tunnel adapter.",
+  description: "Applies a signed packet admission policy to the OS packet adapter boundary, validating or blocking packets.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    policyName: reqStr(),
-    allowedCidrs: reqStr(),
-    deniedCidrs: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterOsTunnelAdapter = defineCreateObjectAction({
-  objectType: objOsTunnelAdapter,
-  apiName: "register-os-tunnel-adapter",
-  displayName: "Register OS Tunnel Adapter",
-  description: "Register a platform-specific packet adapter (Network Extension, VpnService, tun, or Windows device) with the node agent.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    adapterType: reqStr(),
-    platform: reqStr(),
-    tunnelInterfaceName: reqStr(),
+    policyDigest: reqStr(),
+    ingressPermitted: reqBool(),
+    enforcedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -437,13 +503,51 @@ export const actionEmitHeartbeat = defineCreateObjectAction({
   objectType: objKekkaiNode,
   apiName: "emit-heartbeat",
   displayName: "Emit Heartbeat",
-  description: "Send a signed heartbeat to the control plane to confirm node liveness.",
+  description: "Sends a signed heartbeat to the control plane, updating the node's liveness in the netmap.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    publicKey: reqStr(),
+    nodePublicKey: reqStr(),
     hostname: reqStr(),
     lastHeartbeat: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRefreshSignedNetmap = defineCreateObjectAction({
+  objectType: objNetmapEntry,
+  apiName: "refresh-signed-netmap",
+  displayName: "Refresh Signed Netmap",
+  description: "Requests and applies a fresh signed netmap from the control plane, updating all known node entries.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    nodeId: reqStr(),
+    signedAt: reqTs(),
+    endpointCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionActivateRelayFallback = defineCreateObjectAction({
+  objectType: objRelayEndpoint,
+  apiName: "activate-relay-fallback",
+  displayName: "Activate Relay Fallback",
+  description: "Switches to a relay endpoint as NAT traversal fallback when direct hole-punching has failed.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    relayAddress: reqStr(),
+    relayPort: reqInt(),
+    relayLatencyMs: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

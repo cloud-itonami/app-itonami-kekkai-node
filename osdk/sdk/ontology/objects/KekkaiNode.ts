@@ -4,6 +4,9 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PeerSession } from './PeerSession.js';
 import type { NetmapEntry } from './NetmapEntry.js';
 import type { OsTunnelAdapter } from './OsTunnelAdapter.js';
+import type { RelayEndpoint } from './RelayEndpoint.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +22,7 @@ import type {
 
 export namespace KekkaiNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -27,18 +31,29 @@ export namespace KekkaiNode {
     | 'hostname'
     | 'isOnline'
     | 'lastHeartbeat'
-    | 'platform'
-    | 'publicKey'
+    | 'nodePublicKey'
+    | 'ontologyVerificationState'
+    | 'relayLatencyMs'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly netmapEntries: NetmapEntry.ObjectSet;
-    readonly sessions: PeerSession.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly netmapEntries: $SingleLinkAccessor<NetmapEntry>;
+    readonly peerSessions: PeerSession.ObjectSet;
+    readonly relayEndpoints: RelayEndpoint.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly tunnelAdapters: OsTunnelAdapter.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +105,27 @@ export namespace KekkaiNode {
     /**
      *   property status: active
      *
-     *   display name: 'Platform'
+     *   display name: 'NodePublicKey'
      */
-    readonly platform: $PropType['string'] | undefined;
+    readonly nodePublicKey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicKey'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicKey: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelayLatencyMs'
+     */
+    readonly relayLatencyMs: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +168,7 @@ export interface KekkaiNode extends $ObjectTypeDefinition {
     strictProps: KekkaiNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KekkaiNode';
-    description: 'A resident node agent process in the kekkai overlay, identified by its cryptographic public key.';
+    description: 'A resident node agent instance in the kekkai overlay mesh, identified by its cryptographic public key.';
     displayName: 'Kekkai Node';
     icon: {
       type: 'blueprint';
@@ -150,20 +177,29 @@ export interface KekkaiNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      netmapEntries: $ObjectMetadata.Link<NetmapEntry, true>;
-      sessions: $ObjectMetadata.Link<PeerSession, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      netmapEntries: $ObjectMetadata.Link<NetmapEntry, false>;
+      peerSessions: $ObjectMetadata.Link<PeerSession, true>;
+      relayEndpoints: $ObjectMetadata.Link<RelayEndpoint, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       tunnelAdapters: $ObjectMetadata.Link<OsTunnelAdapter, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +251,27 @@ export interface KekkaiNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Platform'
+       *   display name: 'NodePublicKey'
        */
-      platform: $PropertyDef<'string', 'nullable', 'single'>;
+      nodePublicKey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicKey'
+       *   display name: 'OntologyVerificationState'
        */
-      publicKey: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelayLatencyMs'
+       */
+      relayLatencyMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

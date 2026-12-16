@@ -11,10 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerOsTunnelAdapter {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    adapterType: {
-      displayName: 'AdapterType';
+    adapterState: {
+      displayName: 'AdapterState';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,17 +53,11 @@ export namespace registerOsTunnelAdapter {
       nullable: false;
       type: 'string';
     };
-    lastActiveAt: {
-      displayName: 'LastActiveAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    packetsAdmitted: {
-      displayName: 'PacketsAdmitted';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
+      type: 'string';
     };
     platform: {
       displayName: 'Platform';
@@ -65,11 +65,23 @@ export namespace registerOsTunnelAdapter {
       nullable: false;
       type: 'string';
     };
-    tunnelInterfaceName: {
-      displayName: 'TunnelInterfaceName';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
+    };
+    tunnelMtu: {
+      displayName: 'TunnelMtu';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +98,12 @@ export namespace registerOsTunnelAdapter {
   };
 
   /**
-   * Register a platform-specific packet adapter (Network Extension, VpnService, tun, or Windows device) with the node agent.
+   * Registers a platform-specific packet adapter with the node agent, binding it to the kekkai data plane.
    */
   export interface Params {
-    readonly adapterType: ActionParam.PrimitiveType<'string'>;
+    readonly adapterState: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +115,15 @@ export namespace registerOsTunnelAdapter {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastActiveAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly packetsAdmitted?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly platform: ActionParam.PrimitiveType<'string'>;
 
-    readonly tunnelInterfaceName: ActionParam.PrimitiveType<'string'>;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly tunnelMtu?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace registerOsTunnelAdapter {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a platform-specific packet adapter (Network Extension, VpnService, tun, or Windows device) with the node agent.
+     * Registers a platform-specific packet adapter with the node agent, binding it to the kekkai data plane.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerOsTunnelAdapter.Params,
@@ -132,29 +148,31 @@ export namespace registerOsTunnelAdapter {
 }
 
 /**
- * Register a platform-specific packet adapter (Network Extension, VpnService, tun, or Windows device) with the node agent.
+ * Registers a platform-specific packet adapter with the node agent, binding it to the kekkai data plane.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} adapterType
+ * @param {ActionParam.PrimitiveType<"string">} adapterState
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastActiveAt]
- * @param {ActionParam.PrimitiveType<"integer">} [packetsAdmitted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} platform
- * @param {ActionParam.PrimitiveType<"string">} tunnelInterfaceName
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [tunnelMtu]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerOsTunnelAdapter extends ActionDefinition<registerOsTunnelAdapter.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerOsTunnelAdapter';
-    description: 'Register a platform-specific packet adapter (Network Extension, VpnService, tun, or Windows device) with the node agent.';
+    description: 'Registers a platform-specific packet adapter with the node agent, binding it to the kekkai data plane.';
     displayName: 'Register OS Tunnel Adapter';
     modifiedEntities: {
       OsTunnelAdapter: {

@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-relay-fallback": {
       "apiName": "activate-relay-fallback",
-      "description": "Switch a peer session to use a DERP-equivalent relay when NAT hole punching fails.",
+      "description": "Switches to a relay endpoint as NAT traversal fallback when direct hole-punching has failed.",
       "displayName": "Activate Relay Fallback",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,22 +109,40 @@
             }
           }
         },
-        "isActive": {
+        "isPreferred": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsPreferred",
           "required": false,
           "typeClasses": []
         },
-        "lastPingLatencyMs": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastPingLatencyMs",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "relayAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelayAddress",
+          "required": true,
+          "typeClasses": []
+        },
+        "relayLatencyMs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RelayLatencyMs",
+          "required": true,
           "typeClasses": []
         },
         "relayPort": {
@@ -127,22 +154,13 @@
           "required": true,
           "typeClasses": []
         },
-        "relayPublicKey": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RelayPublicKey",
-          "required": true,
-          "typeClasses": []
-        },
-        "relayUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RelayUrl",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +187,7 @@
     },
     "emit-heartbeat": {
       "apiName": "emit-heartbeat",
-      "description": "Send a signed heartbeat to the control plane to confirm node liveness.",
+      "description": "Sends a signed heartbeat to the control plane, updating the node's liveness in the netmap.",
       "displayName": "Emit Heartbeat",
       "operations": [
         {
@@ -178,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -294,22 +321,40 @@
           "required": true,
           "typeClasses": []
         },
-        "platform": {
+        "nodePublicKey": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Platform",
+          "displayName": "NodePublicKey",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "publicKey": {
+        "relayLatencyMs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RelayLatencyMs",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PublicKey",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +381,7 @@
     },
     "enforce-packet-policy": {
       "apiName": "enforce-packet-policy",
-      "description": "Apply or update a signed packet admission policy on the OS tunnel adapter.",
+      "description": "Applies a signed packet admission policy to the OS packet adapter boundary, validating or blocking packets.",
       "displayName": "Enforce Packet Policy",
       "operations": [
         {
@@ -345,13 +390,13 @@
         }
       ],
       "parameters": {
-        "allowedCidrs": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AllowedCidrs",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -363,21 +408,21 @@
           "required": true,
           "typeClasses": []
         },
-        "deniedCidrs": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DeniedCidrs",
-          "required": true,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "enforcedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EnforcedAt",
           "required": true,
           "typeClasses": []
         },
@@ -452,22 +497,40 @@
             }
           }
         },
-        "isEnabled": {
+        "ingressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsEnabled",
-          "required": false,
+          "displayName": "IngressPermitted",
+          "required": true,
           "typeClasses": []
         },
-        "policyName": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PolicyName",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyDigest",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,7 +557,7 @@
     },
     "initiate-noise-ik-handshake": {
       "apiName": "initiate-noise-ik-handshake",
-      "description": "Begin a mutually-authenticated Noise IK session between two kekkai nodes.",
+      "description": "Begins a mutually-authenticated Noise IK handshake with a remote peer node.",
       "displayName": "Initiate Noise IK Handshake",
       "operations": [
         {
@@ -518,6 +581,15 @@
           },
           "description": "",
           "displayName": "BytesSent",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -619,21 +691,39 @@
             }
           }
         },
-        "localPublicKey": {
+        "isActive": {
           "dataType": {
-            "type": "string"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LocalPublicKey",
-          "required": true,
+          "displayName": "IsActive",
+          "required": false,
           "typeClasses": []
         },
-        "remotePublicKey": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RemotePublicKey",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sessionKey": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionKey",
           "required": true,
           "typeClasses": []
         },
@@ -661,7 +751,7 @@
     },
     "refresh-signed-netmap": {
       "apiName": "refresh-signed-netmap",
-      "description": "Pull the latest signed netmap from the kekkai control plane and update local entries.",
+      "description": "Requests and applies a fresh signed netmap from the control plane, updating all known node entries.",
       "displayName": "Refresh Signed Netmap",
       "operations": [
         {
@@ -670,13 +760,13 @@
         }
       ],
       "parameters": {
-        "addresses": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Addresses",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -694,6 +784,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "endpointCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EndpointCount",
           "required": true,
           "typeClasses": []
         },
@@ -777,13 +876,31 @@
           "required": false,
           "typeClasses": []
         },
-        "nodePublicKey": {
+        "nodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "NodePublicKey",
+          "displayName": "NodeId",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "signedAt": {
@@ -812,15 +929,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "version": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "Version",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.refresh-signed-netmap",
@@ -828,7 +936,7 @@
     },
     "register-os-tunnel-adapter": {
       "apiName": "register-os-tunnel-adapter",
-      "description": "Register a platform-specific packet adapter (Network Extension, VpnService, tun, or Windows device) with the node agent.",
+      "description": "Registers a platform-specific packet adapter with the node agent, binding it to the kekkai data plane.",
       "displayName": "Register OS Tunnel Adapter",
       "operations": [
         {
@@ -837,13 +945,22 @@
         }
       ],
       "parameters": {
-        "adapterType": {
+        "adapterState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AdapterType",
+          "displayName": "AdapterState",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -935,21 +1052,12 @@
             }
           }
         },
-        "lastActiveAt": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastActiveAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "packetsAdmitted": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "PacketsAdmitted",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -962,13 +1070,31 @@
           "required": true,
           "typeClasses": []
         },
-        "tunnelInterfaceName": {
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TunnelInterfaceName",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "tunnelMtu": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TunnelMtu",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -996,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kekkai-node under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "KekkaiNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1115,10 +1233,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessions",
+          "apiName": "peerSessions",
           "cardinality": "MANY",
-          "displayName": "sessions",
-          "linkTypeRid": "ri.KekkaiNode.participates-in-session.PeerSession",
+          "displayName": "peerSessions",
+          "linkTypeRid": "ri.KekkaiNode.node-has-peer-session.PeerSession",
           "objectTypeApiName": "PeerSession",
           "status": "ACTIVE"
         },
@@ -1126,7 +1244,16 @@
           "apiName": "netmapEntries",
           "cardinality": "MANY",
           "displayName": "netmapEntries",
-          "linkTypeRid": "ri.KekkaiNode.advertises-in-netmap.NetmapEntry",
+          "linkTypeRid": "ri.KekkaiNode.node-has-netmap-entry.NetmapEntry",
+          "objectTypeApiName": "NetmapEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "netmapEntries",
+          "cardinality": "ONE",
+          "displayName": "netmapEntries",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.NetmapEntry.netmap-entry-describes-node.KekkaiNode",
           "objectTypeApiName": "NetmapEntry",
           "status": "ACTIVE"
         },
@@ -1134,8 +1261,34 @@
           "apiName": "tunnelAdapters",
           "cardinality": "MANY",
           "displayName": "tunnelAdapters",
-          "linkTypeRid": "ri.KekkaiNode.routes-through-adapter.OsTunnelAdapter",
+          "linkTypeRid": "ri.KekkaiNode.node-uses-os-tunnel-adapter.OsTunnelAdapter",
           "objectTypeApiName": "OsTunnelAdapter",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "relayEndpoints",
+          "cardinality": "MANY",
+          "displayName": "relayEndpoints",
+          "linkTypeRid": "ri.KekkaiNode.node-uses-relay-endpoint.RelayEndpoint",
+          "objectTypeApiName": "RelayEndpoint",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kekkai-overlay-node-to-repository-anchor.KekkaiNode",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kekkai-overlay-node-to-canonical-parent.KekkaiNode",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1143,7 +1296,7 @@
         "aliases": [],
         "apiName": "KekkaiNode",
         "datasources": [],
-        "description": "A resident node agent process in the kekkai overlay, identified by its cryptographic public key.",
+        "description": "A resident node agent instance in the kekkai overlay mesh, identified by its cryptographic public key.",
         "displayName": "Kekkai Node",
         "icon": {
           "color": "#2D72D2",
@@ -1153,6 +1306,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KekkaiNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1249,24 +1414,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "platform": {
+          "nodePublicKey": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Platform",
-            "rid": "ri.KekkaiNode.platform",
+            "displayName": "NodePublicKey",
+            "rid": "ri.KekkaiNode.nodePublicKey",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicKey": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicKey",
-            "rid": "ri.KekkaiNode.publicKey",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KekkaiNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relayLatencyMs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RelayLatencyMs",
+            "rid": "ri.KekkaiNode.relayLatencyMs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KekkaiNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1307,7 +1496,7 @@
     "NetmapEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1316,11 +1505,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "advertisedNode",
+          "apiName": "node",
           "cardinality": "ONE",
-          "displayName": "advertisedNode",
+          "displayName": "node",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KekkaiNode.advertises-in-netmap.NetmapEntry",
+          "linkTypeRid": "ri.KekkaiNode.node-has-netmap-entry.NetmapEntry",
+          "objectTypeApiName": "KekkaiNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "describedNode",
+          "cardinality": "MANY",
+          "displayName": "describedNode",
+          "linkTypeRid": "ri.NetmapEntry.netmap-entry-describes-node.KekkaiNode",
           "objectTypeApiName": "KekkaiNode",
           "status": "ACTIVE"
         }
@@ -1329,7 +1526,7 @@
         "aliases": [],
         "apiName": "NetmapEntry",
         "datasources": [],
-        "description": "A signed netmap record published by the kekkai control plane, describing reachable nodes and their addresses.",
+        "description": "A signed entry in the control-plane-published netmap describing a reachable node and its endpoints.",
         "displayName": "Netmap Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1339,12 +1536,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "addresses": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Addresses",
-            "rid": "ri.NetmapEntry.addresses",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NetmapEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1369,6 +1566,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.NetmapEntry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "endpointCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EndpointCount",
+            "rid": "ri.NetmapEntry.endpointCount",
             "status": {
               "type": "active"
             },
@@ -1423,12 +1632,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodePublicKey": {
+          "nodeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "NodePublicKey",
-            "rid": "ri.NetmapEntry.nodePublicKey",
+            "displayName": "NodeId",
+            "rid": "ri.NetmapEntry.nodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NetmapEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NetmapEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1470,18 +1703,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "version": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "Version",
-            "rid": "ri.NetmapEntry.version",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.NetmapEntry",
@@ -1493,7 +1714,7 @@
     "OsTunnelAdapter": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1502,19 +1723,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "policies",
-          "cardinality": "MANY",
-          "displayName": "policies",
-          "linkTypeRid": "ri.OsTunnelAdapter.enforces-policy.PacketPolicy",
-          "objectTypeApiName": "PacketPolicy",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "routedNode",
+          "apiName": "node",
           "cardinality": "ONE",
-          "displayName": "routedNode",
+          "displayName": "node",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KekkaiNode.routes-through-adapter.OsTunnelAdapter",
+          "linkTypeRid": "ri.KekkaiNode.node-uses-os-tunnel-adapter.OsTunnelAdapter",
           "objectTypeApiName": "KekkaiNode",
           "status": "ACTIVE"
         }
@@ -1523,7 +1736,7 @@
         "aliases": [],
         "apiName": "OsTunnelAdapter",
         "datasources": [],
-        "description": "A platform-specific packet adapter boundary (Network Extension, VpnService, /dev/net/tun, or Windows device) that admits packets into the kekkai overlay.",
+        "description": "A platform-specific packet adapter (Network Extension, VpnService, /dev/net/tun, or Windows device) bridging the kekkai data plane to the OS network stack.",
         "displayName": "OS Tunnel Adapter",
         "icon": {
           "color": "#2D72D2",
@@ -1533,12 +1746,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "adapterType": {
+          "adapterState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AdapterType",
-            "rid": "ri.OsTunnelAdapter.adapterType",
+            "displayName": "AdapterState",
+            "rid": "ri.OsTunnelAdapter.adapterState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OsTunnelAdapter.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1605,24 +1830,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastActiveAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastActiveAt",
-            "rid": "ri.OsTunnelAdapter.lastActiveAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "packetsAdmitted": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "PacketsAdmitted",
-            "rid": "ri.OsTunnelAdapter.packetsAdmitted",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OsTunnelAdapter.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1641,12 +1854,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tunnelInterfaceName": {
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.OsTunnelAdapter.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TunnelInterfaceName",
-            "rid": "ri.OsTunnelAdapter.tunnelInterfaceName",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OsTunnelAdapter.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "tunnelMtu": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TunnelMtu",
+            "rid": "ri.OsTunnelAdapter.tunnelMtu",
             "status": {
               "type": "active"
             },
@@ -1687,29 +1924,19 @@
     "PacketPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "enforcingAdapter",
-          "cardinality": "ONE",
-          "displayName": "enforcingAdapter",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OsTunnelAdapter.enforces-policy.PacketPolicy",
-          "objectTypeApiName": "OsTunnelAdapter",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "PacketPolicy",
         "datasources": [],
-        "description": "A signed policy governing which packets are admitted through the OS packet adapter (tunnel interface).",
+        "description": "A signed admission rule governing which packets are permitted through the OS packet adapter boundary.",
         "displayName": "Packet Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1719,12 +1946,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "allowedCidrs": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AllowedCidrs",
-            "rid": "ri.PacketPolicy.allowedCidrs",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PacketPolicy.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1743,24 +1970,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deniedCidrs": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DeniedCidrs",
-            "rid": "ri.PacketPolicy.deniedCidrs",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "egressPermitted": {
             "dataType": {
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
             "rid": "ri.PacketPolicy.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "enforcedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EnforcedAt",
+            "rid": "ri.PacketPolicy.enforcedAt",
             "status": {
               "type": "active"
             },
@@ -1803,24 +2030,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isEnabled": {
+          "ingressPermitted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsEnabled",
-            "rid": "ri.PacketPolicy.isEnabled",
+            "displayName": "IngressPermitted",
+            "rid": "ri.PacketPolicy.ingressPermitted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "policyName": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PolicyName",
-            "rid": "ri.PacketPolicy.policyName",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PacketPolicy.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "policyDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PolicyDigest",
+            "rid": "ri.PacketPolicy.policyDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PacketPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1861,7 +2112,7 @@
     "PeerSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1870,20 +2121,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "participantNodes",
+          "apiName": "node",
           "cardinality": "ONE",
-          "displayName": "participantNodes",
+          "displayName": "node",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KekkaiNode.participates-in-session.PeerSession",
+          "linkTypeRid": "ri.KekkaiNode.node-has-peer-session.PeerSession",
           "objectTypeApiName": "KekkaiNode",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "relayEndpoints",
-          "cardinality": "MANY",
-          "displayName": "relayEndpoints",
-          "linkTypeRid": "ri.PeerSession.uses-relay-fallback.RelayEndpoint",
-          "objectTypeApiName": "RelayEndpoint",
           "status": "ACTIVE"
         }
       ],
@@ -1891,7 +2134,7 @@
         "aliases": [],
         "apiName": "PeerSession",
         "datasources": [],
-        "description": "A mutually-authenticated Noise IK session between two kekkai nodes.",
+        "description": "An established Noise IK session between two kekkai nodes, carrying encrypted data-plane traffic.",
         "displayName": "Peer Session",
         "icon": {
           "color": "#2D72D2",
@@ -1919,6 +2162,18 @@
             },
             "displayName": "BytesSent",
             "rid": "ri.PeerSession.bytesSent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PeerSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1997,24 +2252,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "localPublicKey": {
+          "isActive": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "LocalPublicKey",
-            "rid": "ri.PeerSession.localPublicKey",
+            "displayName": "IsActive",
+            "rid": "ri.PeerSession.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "remotePublicKey": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RemotePublicKey",
-            "rid": "ri.PeerSession.remotePublicKey",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PeerSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PeerSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionKey": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionKey",
+            "rid": "ri.PeerSession.sessionKey",
             "status": {
               "type": "active"
             },
@@ -2055,7 +2334,7 @@
     "RelayEndpoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2064,12 +2343,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "session",
+          "apiName": "node",
           "cardinality": "ONE",
-          "displayName": "session",
+          "displayName": "node",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PeerSession.uses-relay-fallback.RelayEndpoint",
-          "objectTypeApiName": "PeerSession",
+          "linkTypeRid": "ri.KekkaiNode.node-uses-relay-endpoint.RelayEndpoint",
+          "objectTypeApiName": "KekkaiNode",
           "status": "ACTIVE"
         }
       ],
@@ -2077,7 +2356,7 @@
         "aliases": [],
         "apiName": "RelayEndpoint",
         "datasources": [],
-        "description": "A DERP-equivalent relay server used as NAT traversal fallback when hole punching fails.",
+        "description": "A relay server endpoint used as NAT traversal fallback when direct hole-punching fails.",
         "displayName": "Relay Endpoint",
         "icon": {
           "color": "#2D72D2",
@@ -2087,6 +2366,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RelayEndpoint.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2147,24 +2438,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isPreferred": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.RelayEndpoint.isActive",
+            "displayName": "IsPreferred",
+            "rid": "ri.RelayEndpoint.isPreferred",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastPingLatencyMs": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "LastPingLatencyMs",
-            "rid": "ri.RelayEndpoint.lastPingLatencyMs",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RelayEndpoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relayAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelayAddress",
+            "rid": "ri.RelayEndpoint.relayAddress",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relayLatencyMs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RelayLatencyMs",
+            "rid": "ri.RelayEndpoint.relayLatencyMs",
             "status": {
               "type": "active"
             },
@@ -2183,24 +2498,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "relayPublicKey": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RelayPublicKey",
-            "rid": "ri.RelayEndpoint.relayPublicKey",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "relayUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RelayUrl",
-            "rid": "ri.RelayEndpoint.relayUrl",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RelayEndpoint.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2237,54 +2540,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kekkaiOverlayNodeGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kekkaiOverlayNodeGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kekkai-overlay-node-to-repository-anchor.KekkaiNode",
+          "objectTypeApiName": "KekkaiNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kekkaiOverlayNodeDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kekkaiOverlayNodeDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kekkai-overlay-node-to-canonical-parent.KekkaiNode",
+          "objectTypeApiName": "KekkaiNode",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKekkaiNode",
-    "description": "Ontology for the kekkai overlay node agent: Noise IK data-plane peers, NAT traversal, relay mesh, MagicDNS, and OS packet-adapter boundaries.",
-    "displayName": "Kekkai Node Overlay",
+    "description": "Ontology for the kekkai overlay data-plane node agent: Noise IK peer sessions, NAT traversal via relay fallback, netmap entries, packet admission policy, and OS tunnel adapters.",
+    "displayName": "Kekkai Overlay Node Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kekkai-node-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
